@@ -79,7 +79,7 @@ The syllabus text and Course Specifications are © NESA and are used under NESA'
 Never hand-edit the navigation, mobile menu, footer, previous/next cards, `?v=` cache-busting queries or the sidebar and title icons: `python3 scripts/site-chrome.py` rewrites them on every page.
 
 ### Content components
-- **Callouts**: `<div class="callout tip|info|warning|danger|success|assessor"><strong>Label</strong> …</div>`. Use `assessor` for HSC exam guidance (how a question on this dot point is likely to be worded, common mistakes, what a full-mark answer includes). Aim for at least one per part.
+- **Callouts**: `<div class="callout tip|info|warning|danger|success|assessor"><strong>Label</strong> …</div>`. Use `assessor`, labelled **Assessor tip** (or `Assessor tip: <subject>`), for HSC exam guidance (how a question on this dot point is likely to be worded, common mistakes, what a full-mark answer includes). Aim for at least one per part.
 - **Key terms**: `<div class="key-terms"><div class="key-term"><dt>Term</dt><dd>One precise sentence.</dd></div></div>`.
 - **Tables**: wrap in `<div class="table-wrap"><table>…</table></div>` so they scroll on phones.
 - **Code**: `<div class="code-block"><pre><code class="language-sql">…</code></pre></div>`. Use only the SQL keywords in the Course Specifications unless you flag something as an extension.

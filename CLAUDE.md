@@ -50,7 +50,7 @@ bash scripts/validate-alignment.sh
 Other useful commands: `python3 scripts/restructure.py [slug]` (page_specs vs syllabus), `python3 scripts/copy_audit.py` (section length vs verb), `npm run diagrams` (Mermaid to SVG). `node scripts/check-layout.mjs` (add `--quick` for a shorter run) checks for sideways scrolling at 375 to 1440 px and that the shared page frame holds; it needs Playwright and is not part of CI, so run it before a pull request that touches layout or styling. Do not run `git commit` unless the user asks. Serve locally with `python3 -m http.server <port>`; screenshot with Playwright (`require('/opt/node22/lib/node_modules/playwright')`; never run `playwright install`).
 
 ## Content conventions
-- **Callouts**: `<div class="callout tip|info|warning|danger|success|assessor"><strong>Label</strong> …</div>`; `assessor` is for HSC exam guidance (at least one per part).
+- **Callouts**: `<div class="callout tip|info|warning|danger|success|assessor"><strong>Label</strong> …</div>`; `assessor` is for HSC exam guidance (at least one per part) and is always labelled **Assessor tip** (or `Assessor tip: <subject>`), the same as on Software Engineering; `check-site.py` enforces it.
 - **Key terms**: `<div class="key-terms"><div class="key-term-item"><strong>Term</strong><span>Definition.</span></div></div>`.
 - **Tables**: always inside `<div class="table-wrap">`.
 - **Code**: `<div class="code-block"><pre><code class="language-sql">…</code></pre></div>`; SQL uses only the Course Specification keywords unless flagged as an extension.
