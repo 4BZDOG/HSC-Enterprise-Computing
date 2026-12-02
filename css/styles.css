@@ -51,7 +51,7 @@
 
   --text-primary:   #0B1B2E;   /* ink */
   --text-secondary: #44546A;
-  --text-muted:     #5F6E85;   /* darkened from #6B7A90 to pass WCAG AA on mist */
+  --text-muted:     #52607A;   /* darkened from #5F6E85 to pass WCAG AA on mist (5.44:1 on #E9EEF5) */
   --text-inverse:   #F3F6FA;
 
   --nav-bg:         #0B1B2E;

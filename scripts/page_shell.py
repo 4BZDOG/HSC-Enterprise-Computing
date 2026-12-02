@@ -54,7 +54,7 @@ def head(*, title, description, path, og_type='article', crumbs=None, descriptio
               + json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}, indent=2, ensure_ascii=False).replace('\n', '\n  ')
               + '\n  </script>\n')
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en-AU" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

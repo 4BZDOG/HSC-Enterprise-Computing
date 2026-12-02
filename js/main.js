@@ -1229,6 +1229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let frag = null, last = 0, m;
       pattern.lastIndex = 0;
       while ((m = pattern.exec(text))) {
+        if (m[0] === '') { pattern.lastIndex++; continue; }   // an empty glossary gives an empty pattern: step past it, never loop
         const hit = lookup.get(m[0].toLowerCase());
         if (!hit || (hit.exact && m[0] !== hit.exact)) continue;
         if (used.has(hit.id)) continue;

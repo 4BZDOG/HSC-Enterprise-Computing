@@ -74,6 +74,7 @@ BASE_PATH = '/HSC-Enterprise-Computing/'
 # The sister site's script (HSC_SoftwareEngineering/scripts/site-chrome.py) mirrors this row; keep the two in step.
 MORE_LINKS = [
     ('Software Engineering Notes', 'https://4bzdog.github.io/HSC_SoftwareEngineering/'),
+    ('Computing Technology Notes', 'https://4bzdog.github.io/Computing-Technology-7-10/'),
     ('All projects', 'https://4bzdog.github.io/'),
     ('Source on GitHub', 'https://github.com/4BZDOG/HSC-Enterprise-Computing'),
 ]

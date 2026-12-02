@@ -318,7 +318,7 @@ def main():
             page = f.read()
         new = build_header(slug, page)
         page = re.sub(r'<header class="topic-header">.*?</header>', lambda _: new, page, count=1, flags=re.S)
-        page = re.sub(r'<html lang="en"[^>]*>', f'<html lang="en" data-theme="light" data-focus="{key}">', page, count=1)
+        page = re.sub(r'<html lang="en[^"]*"[^>]*>', f'<html lang="en-AU" data-theme="light" data-focus="{key}">', page, count=1)
         if 'js/topic-header.js' not in page:
             page = re.sub(r'(<script src="\.\./js/progress\.js[^"]*" defer></script>)', r'\1\n  <script src="../js/topic-header.js" defer></script>', page, count=1)
         with open(path, 'w', encoding='utf-8') as f:
