@@ -245,8 +245,8 @@
   }
 
   function init2() {
-    document.querySelectorAll('[data-epl="moscow"]').forEach(buildMoscow);
-    document.querySelectorAll('[data-epl="tests"]').forEach(buildTests);
+    document.querySelectorAll('[data-lab="moscow"]').forEach(buildMoscow);
+    document.querySelectorAll('[data-lab="tests"]').forEach(buildTests);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init2); else init2();
 })();

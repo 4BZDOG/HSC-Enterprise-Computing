@@ -103,8 +103,8 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-tk="tree"]').forEach(buildTree);
-    document.querySelectorAll('[data-tk="sql"]').forEach(buildSql);
+    document.querySelectorAll('[data-lab="tree"]').forEach(buildTree);
+    document.querySelectorAll('[data-lab="sql"]').forEach(buildSql);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

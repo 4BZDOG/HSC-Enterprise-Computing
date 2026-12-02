@@ -383,9 +383,9 @@
   }
 
   function boot() {
-    var a = document.getElementById('ds-explorer'); if (a) initExplorer(a);
-    var b = document.getElementById('ds-chain'); if (b) initChain(b);
-    var c = document.getElementById('ds-levels'); if (c) initLevels(c);
+    var a = document.querySelector('[data-lab="trip-explorer"]'); if (a) initExplorer(a);
+    var b = document.querySelector('[data-lab="blockchain"]'); if (b) initChain(b);
+    var c = document.querySelector('[data-lab="levels"]'); if (c) initLevels(c);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
@@ -619,9 +619,9 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-ds="sampling"]').forEach(buildSampling);
-    document.querySelectorAll('[data-ds="anomaly"]').forEach(buildAnomaly);
-    document.querySelectorAll('[data-ds="sql"]').forEach(buildSql);
+    document.querySelectorAll('[data-lab="sampling"]').forEach(buildSampling);
+    document.querySelectorAll('[data-lab="anomaly"]').forEach(buildAnomaly);
+    document.querySelectorAll('[data-lab="sql"]').forEach(buildSql);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -984,6 +984,6 @@
     });
     render(true);
   }
-  function init() { document.querySelectorAll('[data-ds="sheet"]').forEach(buildSheet); }
+  function init() { document.querySelectorAll('[data-lab="sheet"]').forEach(buildSheet); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

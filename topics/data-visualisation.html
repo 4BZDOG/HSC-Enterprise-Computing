@@ -280,7 +280,7 @@
           <p><strong>Worked example.</strong> A school canteen manager asks, "Which day of the week should we roster the most staff?" This is a comparison of categories (days), so the answer is a column chart of average orders per weekday, sorted from busiest to quietest, with the busiest day highlighted. A pie chart would be a poor choice: the seven days are not parts of something the manager cares about, and the slices would be almost equal.</p>
           <div class="callout assessor"><strong>Assessor tip</strong> When a question says <em>explain the purposes</em>, give each purpose its own developed sentence: what it means, then an example from a named enterprise. For "choose a chart", name the type of question, then the chart, then <em>why</em> that chart fits (for example, "a line chart, because the reader needs to see change across ordered time periods").</div>
 
-          <div data-dv="chart-choice" class="lab">
+          <div data-lab="chart-choice" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which chart answers the question?</h4>
             <p class="lab-lead">Practise matching a chart type to a question. Enable JavaScript to use this tool. In short: columns compare categories, lines show change over time, pies show parts of a whole and scatter graphs show a relationship.</p>
@@ -547,7 +547,7 @@
           <li><strong>Pivot</strong> (rotate) swaps the axes to view the same data from another angle, for example Quarter down the side and Product across the top. The numbers do not change, only the arrangement, and the pattern that was hard to see in one layout may be obvious in the other.</li>
           </ul>
 
-          <div data-dv="olap" class="lab">
+          <div data-lab="olap" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">OLAP cube explorer</h4>
             <p class="lab-lead">Slice, dice, drill down, roll up and pivot a small cube of café sales. Enable JavaScript to use this tool. In short: slice fixes one dimension, dice chooses values on two or more, drill-down adds detail, roll-up removes detail and pivot rotates the axes.</p>
@@ -603,7 +603,7 @@
           </div>
           <p>When a dataset arrives already collected, run the same checks as a <em>cleaning</em> step: count and handle blanks, remove duplicates, standardise formats (dates, spelling, units), and investigate impossible values. Record every change so the process can be repeated and explained. In a spreadsheet, filters, sorting (to spot extremes), conditional formatting and an IF formula such as <code>=IF(OR(B2&lt;0,B2&gt;120),"Check","OK")</code> can flag suspicious rows. The <a href="toolkit.html#data-dictionary">data dictionary</a> in the Course Toolkit records the rules each field must meet.</p>
 
-          <div data-dv="validate" class="lab">
+          <div data-lab="validate" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which validation check catches it?</h4>
             <p class="lab-lead">Practise choosing the check that rejects a bad value. Enable JavaScript to use this tool. In short: type, range, format, presence, list and consistency checks each catch a different kind of error.</p>
@@ -831,7 +831,7 @@
           </div>
           </figure>
 
-          <div data-dv="flaws" class="lab">
+          <div data-lab="flaws" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">What is wrong with this chart?</h4>
             <p class="lab-lead">Practise spotting misleading-chart techniques. Enable JavaScript to use this tool. In short: check the axis, the time range, the chart type, the scales and the context.</p>
@@ -978,7 +978,7 @@
             <h4 class="figure-title">Interrogate the chart: hire-shop bookings</h4>
             <p class="figure-lead">Fictional data. Choose how to group and aggregate, filter the records, and add an outlier to see how the chart, the mean and the median respond.</p>
           </figcaption>
-          <div class="dv-lab" id="dv-lab"><noscript>This interactive needs JavaScript. The worked figures in the text (monthly totals, counts and averages, and the effect of the outlier) show the same ideas.</noscript></div>
+          <div class="dv-lab" id="dv-lab" data-lab="interrogate"><noscript>This interactive needs JavaScript. The worked figures in the text (monthly totals, counts and averages, and the effect of the outlier) show the same ideas.</noscript></div>
           <div class="figure-notes">
             <div><h5>What to notice</h5><ul>
             <li>Group by Month and switch between Total and Count. Which changes more from January to June, and what does that tell you about the bookings?</li>
@@ -1498,6 +1498,6 @@ ORDER BY Trip_date ASC</code></pre></div>
   <script src="../js/topic-header.js?v=af48f2c4" defer></script>
   <script src="../js/anim.js?v=c2e454df" defer></script>
   <script src="../js/labs.js?v=aaf76492" defer></script>
-  <script src="../js/pages/data-visualisation.js?v=ccade7f8" defer></script>
+  <script src="../js/pages/data-visualisation.js?v=55879fc3" defer></script>
 </body>
 </html>

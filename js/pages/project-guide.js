@@ -246,6 +246,6 @@
     rs.addEventListener('click', function () { TASKS.forEach(function (t) { days[t.id] = t.d; inputs[t.id].value = t.d; }); update(); });
     update();
   }
-  function init3() { document.querySelectorAll('[data-pgl="critical"]').forEach(buildCritical); }
+  function init3() { document.querySelectorAll('[data-lab="critical"]').forEach(buildCritical); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init3); else init3();
 })();

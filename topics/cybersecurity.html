@@ -354,7 +354,7 @@
           <p>A <strong>passphrase</strong> is a long secret made of several random words. Length beats complexity: four or more randomly chosen words are easier to remember and much harder to guess than a short password full of symbols such as <code>P@ssw0rd!</code>, which attackers' tools already try. The cyber.gov.au guidance from the Australian Signals Directorate's Australian Cyber Security Centre (ACSC) recommends passphrases, and the key rule is that every account needs a <em>different</em> one. Nobody can remember dozens of unique passphrases, so use a <strong>password manager</strong>: it generates and stores a unique secret for each site, and only fills it in on the real address, which also helps against fake login pages. Protect the manager itself with a strong passphrase and MFA.</p>
           <p><strong>Multi-factor authentication (MFA)</strong> asks for something you know (a passphrase) plus something you have (an authenticator app, security key or passkey) or something you are (a fingerprint). Even if a criminal steals your password, they still need the second factor. Authenticator apps, security keys and <em>passkeys</em> resist phishing better than SMS codes, but any MFA is far better than none. Turn it on first for email, because email can reset every other account.</p>
 
-          <div class="cy-widget" data-cy="pass">
+          <div class="cy-widget" data-lab="pass">
             <h4>Passphrase strength estimator</h4>
             <p class="cy-lead">Choose how a secret is made and how long it is. Enable JavaScript to use this tool. It shows how many guesses an attacker needs and how long that would take at three example speeds.</p>
           </div>
@@ -484,7 +484,7 @@
             </div>
           </figure>
 
-          <div data-cy="cia" class="lab">
+          <div data-lab="cia" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which attribute failed?</h4>
             <p class="lab-lead">Read each incident and choose the attribute that failed first, then read why. Enable JavaScript to use this tool. In short: confidentiality is about who can see data, integrity about whether it is correct, and availability about whether it can be used.</p>
@@ -633,7 +633,7 @@
           </div>
           <p>Smishing works well because people trust text messages, screens are small so a dodgy link is harder to inspect, and messages can appear in the same conversation thread as genuine ones from that organisation. Enterprise controls include email and SMS filtering, MFA, training with simulated phishing, a simple way for staff to report suspicious messages and clear rules that no one will ever be asked for a password or code by message.</p>
 
-          <div data-cy="phish" class="lab cy-phish">
+          <div data-lab="phish" class="lab cy-phish">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Phishing spotter</h4>
             <p class="lab-lead">Choose a message and click every part that is a warning sign, then check your answers. Enable JavaScript to use this tool. In short: look at the sender's real address, any pressure to act now, requests for money or passwords, and where a link really goes.</p>
@@ -712,7 +712,7 @@
             </div>
           </figure>
 
-          <div data-cy="segment" class="lab">
+          <div data-lab="segment" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Contain the breach</h4>
             <p class="lab-lead">Click a device to take it over and see what it can reach, on a flat and on a segmented network. Enable JavaScript to use this tool. In short: on a flat network one compromised device can reach almost everything, while firewall rules between zones keep an attacker in the zone they started in.</p>
@@ -751,7 +751,7 @@
               <p class="figure-try"><strong>Try this</strong>On the plain HTTP tab, what exactly can the eavesdropper read that they cannot read on the HTTPS tab?</p>
             </div>
           </figure>
-          <div data-cy="cipher" class="lab">
+          <div data-lab="cipher" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Caesar cipher: algorithm, key and cipher text</h4>
             <p class="lab-lead">Shift each letter to turn plain text into cipher text, then try every key as an eavesdropper. Enable JavaScript to use this tool. In short: a Caesar cipher has only 25 keys, so it is cracked by trying them all, which is why real encryption uses very long keys.</p>
@@ -1001,7 +1001,7 @@
             <li><strong>Accept:</strong> knowingly live with a Low risk, with an owner and a review date.</li>
           </ul>
 
-          <div class="cy-widget" data-cy="risk">
+          <div class="cy-widget" data-lab="risk">
             <h4>Risk matrix explorer</h4>
             <p class="cy-lead">Enable JavaScript to use this interactive tool. It lets you select any likelihood and consequence, see the score, band and recommended response, and compare the five Riverina Fresh risks before and after treatment. The register above shows the same information as a table.</p>
           </div>
@@ -1299,6 +1299,6 @@
   <script src="../js/topic-header.js?v=af48f2c4" defer></script>
   <script src="../js/anim.js?v=c2e454df" defer></script>
   <script src="../js/labs.js?v=aaf76492" defer></script>
-  <script src="../js/pages/cybersecurity.js?v=90fcb534" defer></script>
+  <script src="../js/pages/cybersecurity.js?v=e01c67fa" defer></script>
 </body>
 </html>

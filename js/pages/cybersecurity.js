@@ -611,12 +611,12 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-cy="risk"]').forEach(buildRisk);
-    document.querySelectorAll('[data-cy="pass"]').forEach(buildPass);
-    document.querySelectorAll('[data-cy="phish"]').forEach(buildPhish);
-    document.querySelectorAll('[data-cy="segment"]').forEach(buildSegment);
-    document.querySelectorAll('[data-cy="cia"]').forEach(buildCia);
-    document.querySelectorAll('[data-cy="cipher"]').forEach(buildCipher);
+    document.querySelectorAll('[data-lab="risk"]').forEach(buildRisk);
+    document.querySelectorAll('[data-lab="pass"]').forEach(buildPass);
+    document.querySelectorAll('[data-lab="phish"]').forEach(buildPhish);
+    document.querySelectorAll('[data-lab="segment"]').forEach(buildSegment);
+    document.querySelectorAll('[data-lab="cia"]').forEach(buildCia);
+    document.querySelectorAll('[data-lab="cipher"]').forEach(buildCipher);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
