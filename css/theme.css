@@ -109,14 +109,17 @@
 
 /* ── 2  Navigation ────────────────────────────────────────── */
 :root[data-theme] .navbar {
+  --nav-control-line: #5F7391;
+  /* The 1px rule is an inset shadow, not a border, so it adds no height: the bar measures var(--bar-h) (64px, 56px scrolled) */
+  --bar-rule: var(--ds-band-line);
   background: var(--ds-navy);
-  border-bottom: 1px solid var(--ds-band-line);
-  box-shadow: none;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--bar-rule);
   color: #E8EEF6;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-:root[data-theme] .navbar.scrolled { background: var(--ds-navy); box-shadow: 0 6px 18px rgba(2, 8, 18, .35); }
+:root[data-theme] .navbar.scrolled { background: var(--ds-navy); box-shadow: inset 0 -1px 0 var(--bar-rule), 0 6px 18px rgba(2, 8, 18, .35); }
 :root[data-theme] .nav-inner { height: var(--bar-h); transition: height 200ms var(--ds-ease); }
 :root[data-theme] .navbar.scrolled .nav-inner { height: calc(var(--bar-h) - 8px); }
 :root[data-theme] .nav-brand { gap: .7rem; text-decoration: none; }
@@ -134,7 +137,7 @@
 .brand-glyph rect:nth-child(2) { fill: #E8A317; }
 :root[data-theme] .nav-brand:hover .nav-logo { background: #0E9AA7; border: 0; }
 :root[data-theme] .nav-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; color: #fff; }
-:root[data-theme] .nav-subtitle { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: #8FA0B8; }
+:root[data-theme] .nav-subtitle { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: #8FA0B8; }
 
 :root[data-theme] .nav-links a,
 :root[data-theme] .nav-dropdown-btn { color: var(--nav-text); font-weight: 500; }
@@ -144,6 +147,13 @@
   padding: .45rem .8rem;
   font-size: .86rem;
   transition: background 140ms ease, color 140ms ease;
+}
+:root[data-theme] .nav-links > li > a,
+:root[data-theme] .nav-dropdown-btn {
+  /* Every rail item (Home and each dropdown button) is one 36px box, so the rail is 44px with its 4px padding */
+  height: 36px; box-sizing: border-box;
+  display: inline-flex; align-items: center;
+  padding-top: 0; padding-bottom: 0;
 }
 :root[data-theme] .nav-links a:hover,
 :root[data-theme] .nav-dropdown-btn:hover,
@@ -198,14 +208,14 @@
 :root[data-theme] .badge-all, :root[data-theme] .nav-links .badge-all { background: #94A3B8; color: #0A1220; }
 
 :root[data-theme] .btn-icon {
-  width: 34px; height: 34px;
-  border-radius: 6px;
-  border: 1px solid #22324A;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--nav-control-line);   /* 3.6:1 on the navy bar (WCAG non-text contrast) */
   background: transparent;
   color: var(--nav-text);
   transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
-:root[data-theme] .btn-icon:hover { background: rgba(255, 255, 255, .08); color: #fff; border-color: #33465F; }
+:root[data-theme] .btn-icon:hover { background: rgba(255, 255, 255, .08); color: #fff; border-color: #8497B3; }
 :root[data-theme] .hamburger span { background: #E8EEF6; }
 .hamburger span { transform-origin: center; transition: transform 220ms var(--ds-ease), opacity 140ms ease; }
 .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -973,8 +983,8 @@ a.hours-seg:hover { background: color-mix(in srgb, var(--tone) 30%, var(--surfac
 }
 @media (max-width: 640px) {
   .topic-title-row { gap: .8rem; }
-  .topic-hero-icon { width: 46px; height: 46px; border-radius: 11px; }
-  .topic-hero-icon svg { width: 25px; height: 25px; }
+  .topic-hero-icon { width: 48px; height: 48px; border-radius: 11px; }
+  .topic-hero-icon svg { width: 26px; height: 26px; }
   :root[data-theme] .topic-header::after { opacity: .5; width: 80%; height: 70px; }
   .kpi-num { font-size: 2rem; }
 }
@@ -2674,7 +2684,7 @@ fieldset.quiz-q { min-width: 0; }
 :root[data-focus][data-theme] .reading-progress { height: 3px; background: linear-gradient(90deg, var(--band-tone), color-mix(in srgb, var(--band-tone) 55%, #fff)); }
 :root[data-focus][data-theme] .nav-dropdown.nav-dropdown--has-active .nav-dropdown-btn::after,
 :root[data-focus][data-theme] .nav-links > li > a[aria-current]::after { background: var(--band-tone); }
-:root[data-focus][data-theme] .navbar { border-bottom-color: color-mix(in srgb, var(--band-tone) 38%, transparent); }
+:root[data-focus][data-theme] .navbar { --bar-rule: color-mix(in srgb, var(--band-tone) 38%, transparent); }
 
 a.nav-item[href$="interactive-media.html"] { --tone-light-on-navy: #F472D0; }
 a.nav-item[href$="networking-systems.html"] { --tone-light-on-navy: #60A5FA; }
@@ -2813,7 +2823,7 @@ a.nav-item[href$="enterprise-project.html"] { --tone-light-on-navy: #2DD4BF; }
 :root[data-theme="dark"] .nav-dropdown-y12 .nav-dropdown-head { --yc: #A78BFA; color: #C4B5FD; }
 
 /* Dropdowns: wide enough for the longest topic title */
-@media (min-width: 920px) { :root[data-theme] .nav-dropdown-menu { width: max-content; min-width: 270px; max-width: min(440px, 92vw); } }
+@media (min-width: 920px) { :root[data-theme] .nav-dropdown-menu { width: max-content; min-width: 300px; max-width: min(380px, 92vw); } }
 
 /* Phones: a long resource tag may wrap instead of pushing the page sideways */
 @media (max-width: 480px) { :root[data-theme] .res-card .chip, :root[data-theme] .res-links .chip { white-space: normal; max-width: 100%; } }
@@ -2826,8 +2836,10 @@ a.nav-item[href$="enterprise-project.html"] { --tone-light-on-navy: #2DD4BF; }
 
 /* ── Shared page frame ─────────────────────────────────────────
    One left edge and one right edge for the bar, hero, home sections, topic header, page and footer,
-   and one bar height. This block is the same on the sister site (HSC Software Engineering Notes, in
-   css/paper.css): change both together. Content width is the frame less a gutter each side. */
+   and one bar height. This block is the same on all three sites of the family: Software Engineering
+   (HSC Software Engineering Notes, css/paper.css), Enterprise Computing (this file) and Computing
+   Technology 7-10 (its css/theme.css). Change all three together.
+   Content width is the frame less a gutter each side. */
 :root { --frame: 1280px; --frame-pad: 1.5rem; --bar-h: 64px; }
 @media (min-width: 1400px) { :root { --frame-pad: 2rem; } }
 @media (min-width: 1680px) { :root { --frame: 1520px; } }

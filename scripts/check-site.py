@@ -349,6 +349,18 @@ for path in glob.glob(os.path.join(ROOT, 'js', '*.js')) + glob.glob(os.path.join
         if stale in scan:
             fail(f'{rel}: leftover reference to the sister site ("{stale}")')
 
+# 5b. The footer's "More from 4BZDOG" row links to both sister sites on every page (family consolidation)
+for path in PAGES[:2] + sorted(glob.glob(os.path.join(ROOT, 'topics', '*.html'))):
+    src = open(path, encoding='utf-8').read()
+    more = re.search(r'<nav class="footer-more".*?</nav>', src, flags=re.S)
+    rel = os.path.relpath(path, ROOT)
+    if not more:
+        fail(f'{rel}: no footer-more row')
+        continue
+    for sibling in ('https://4bzdog.github.io/HSC_SoftwareEngineering/', 'https://4bzdog.github.io/Computing-Technology-7-10/'):
+        if sibling not in more.group(0):
+            fail(f'{rel}: footer "More from 4BZDOG" row lacks {sibling}')
+
 # 6. Outcome text in js/main.js is NESA's
 main_js = read('js', 'main.js')
 for code, desc in load_outcomes().items():
