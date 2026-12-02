@@ -379,10 +379,10 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-im="size"]').forEach(buildSize);
-    document.querySelectorAll('[data-im="contrast"]').forEach(buildContrast);
-    document.querySelectorAll('[data-im="formats"]').forEach(buildFormats);
-    document.querySelectorAll('[data-im="hardware"]').forEach(buildHardware);
+    document.querySelectorAll('[data-lab="size"]').forEach(buildSize);
+    document.querySelectorAll('[data-lab="contrast"]').forEach(buildContrast);
+    document.querySelectorAll('[data-lab="formats"]').forEach(buildFormats);
+    document.querySelectorAll('[data-lab="hardware"]').forEach(buildHardware);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

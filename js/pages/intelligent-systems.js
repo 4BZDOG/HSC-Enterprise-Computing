@@ -715,13 +715,13 @@
   }
 
   function init2() {
-    document.querySelectorAll('[data-isl="fuzzy"]').forEach(buildFuzzy);
-    document.querySelectorAll('[data-isl="predict"]').forEach(buildPredict);
-    document.querySelectorAll('[data-isl="dss"]').forEach(buildDss);
-    document.querySelectorAll('[data-isl="decisions"]').forEach(buildDecisions);
-    document.querySelectorAll('[data-isl="hardware"]').forEach(buildHardware);
-    document.querySelectorAll('[data-isl="ethics"]').forEach(buildEthics);
-    document.querySelectorAll('[data-isl="surplus"]').forEach(buildSurplus);
+    document.querySelectorAll('[data-lab="fuzzy"]').forEach(buildFuzzy);
+    document.querySelectorAll('[data-lab="predict"]').forEach(buildPredict);
+    document.querySelectorAll('[data-lab="dss"]').forEach(buildDss);
+    document.querySelectorAll('[data-lab="decisions"]').forEach(buildDecisions);
+    document.querySelectorAll('[data-lab="hardware"]').forEach(buildHardware);
+    document.querySelectorAll('[data-lab="ethics"]').forEach(buildEthics);
+    document.querySelectorAll('[data-lab="surplus"]').forEach(buildSurplus);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init2); else init2();
 })();

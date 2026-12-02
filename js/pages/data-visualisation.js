@@ -5,7 +5,7 @@
    Vanilla JS and SVG, no storage, no external libraries. Data Visualisation › Interrogating a visualisation. */
 (function () {
   'use strict';
-  var root = document.getElementById('dv-lab');
+  var root = document.querySelector('[data-lab="interrogate"]');
   if (!root) return;
 
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
@@ -468,10 +468,10 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-dv="olap"]').forEach(buildOlap);
-    document.querySelectorAll('[data-dv="chart-choice"]').forEach(buildChartChoice);
-    document.querySelectorAll('[data-dv="flaws"]').forEach(buildFlaws);
-    document.querySelectorAll('[data-dv="validate"]').forEach(buildValidation);
+    document.querySelectorAll('[data-lab="olap"]').forEach(buildOlap);
+    document.querySelectorAll('[data-lab="chart-choice"]').forEach(buildChartChoice);
+    document.querySelectorAll('[data-lab="flaws"]').forEach(buildFlaws);
+    document.querySelectorAll('[data-lab="validate"]').forEach(buildValidation);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

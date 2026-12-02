@@ -4,7 +4,7 @@
    Vanilla JS, no storage, no external libraries. Networking systems › Graph theory in network design. */
 (function () {
   'use strict';
-  var root = document.getElementById('net-lab');
+  var root = document.querySelector('[data-lab="campus-network"]');
   if (!root) return;
 
   /* Seven campus buildings; weights are cable lengths in metres. */
@@ -648,11 +648,11 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-net="wifi"]').forEach(buildWifi);
-    document.querySelectorAll('[data-net="transfer"]').forEach(buildTransfer);
-    document.querySelectorAll('[data-net="homesec"]').forEach(buildHomeSec);
-    document.querySelectorAll('[data-net="cloud-models"]').forEach(buildCloudModels);
-    document.querySelectorAll('[data-net="cloud-storage"]').forEach(buildCloudStorage);
+    document.querySelectorAll('[data-lab="wifi"]').forEach(buildWifi);
+    document.querySelectorAll('[data-lab="transfer"]').forEach(buildTransfer);
+    document.querySelectorAll('[data-lab="homesec"]').forEach(buildHomeSec);
+    document.querySelectorAll('[data-lab="cloud-models"]').forEach(buildCloudModels);
+    document.querySelectorAll('[data-lab="cloud-storage"]').forEach(buildCloudStorage);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

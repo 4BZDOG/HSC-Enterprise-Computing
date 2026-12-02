@@ -421,6 +421,26 @@ for path in PAGES:
         if not (lab == ASSESSOR_LABEL or lab.startswith(ASSESSOR_LABEL + ':')):
             fail(f'{name}: assessor callout labelled "{lab}"; start it with "{ASSESSOR_LABEL}"')
 
+# Hands-on lab hosts use one attribute across the family: <div class="lab" data-lab="<id>">, the id unique on
+# its page, found by its page script with [data-lab="<id>"]. The old per-page host attributes must not return.
+LEGACY_LAB_ATTR = re.compile(r'\sdata-(?:[a-z]+lab|[a-z]+-lab|mech-sim|pf-numlab|web|cy|ds|dv|epl|isl|im|net|pgl|tk)(?=[\s=>])')
+for path in PAGES:
+    html = open(path, encoding='utf-8').read()
+    name = os.path.relpath(path, ROOT)
+    for m in re.finditer(r'<[a-z]+\b[^>]*>', html):
+        tag = m.group(0)
+        if LEGACY_LAB_ATTR.search(tag):
+            fail(f'{name}: lab host uses an old attribute ({tag[:70]}); use data-lab="<id>"')
+        cls = re.search(r'\sclass="([^"]*)"', tag)
+        if cls and 'lab' in cls.group(1).split() and 'data-lab=' not in tag:
+            fail(f'{name}: a .lab host has no data-lab ({tag[:70]})')
+    ids = re.findall(r'\sdata-lab="([^"]*)"', html)
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        fail(f'{name}: data-lab="{dup}" is used more than once on the page')
+    for i in ids:
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', i):
+            fail(f'{name}: data-lab="{i}" should be a short kebab-case id')
+
 # Fonts are served from css/fonts/: no page or stylesheet may call a font host, and every font file named exists
 for path in PAGES + glob.glob(os.path.join(ROOT, 'css', '*.css')):
     if re.search(r'fonts\.(?:googleapis|gstatic)\.com', open(path, encoding='utf-8').read()):
