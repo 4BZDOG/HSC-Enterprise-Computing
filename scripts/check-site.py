@@ -408,6 +408,19 @@ if counts:
 
 for n in notes:
     print('  !', n) if not n.startswith('    ') else print(n)
+# Callout labels are one family convention: every assessor callout opens with <strong>Assessor tip</strong>
+# (optionally "Assessor tip: <subject>"), and the old exam-tip callout is gone
+ASSESSOR_LABEL = 'Assessor tip'
+for path in PAGES:
+    html = open(path, encoding='utf-8').read()
+    name = os.path.relpath(path, ROOT)
+    if 'class="callout exam-tip' in html:
+        fail(f'{name}: use <div class="callout assessor"> rather than the old exam-tip callout')
+    for m in re.finditer(r'class="callout assessor"[^>]*>\s*(?:<p>\s*)?<strong>([^<]*)</strong>', html):
+        lab = m.group(1)
+        if not (lab == ASSESSOR_LABEL or lab.startswith(ASSESSOR_LABEL + ':')):
+            fail(f'{name}: assessor callout labelled "{lab}"; start it with "{ASSESSOR_LABEL}"')
+
 # Fonts are served from css/fonts/: no page or stylesheet may call a font host, and every font file named exists
 for path in PAGES + glob.glob(os.path.join(ROOT, 'css', '*.css')):
     if re.search(r'fonts\.(?:googleapis|gstatic)\.com', open(path, encoding='utf-8').read()):

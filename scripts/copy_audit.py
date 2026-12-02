@@ -8,7 +8,7 @@ BRIEF = ('Identify', 'Outline', 'Describe', 'Define', 'Distinguish', 'Represent'
 BROAD = ('Investigate', 'Analyse', 'Assess', 'Evaluate', 'Research', 'Compare', 'Explore', 'Justify', 'Test and evaluate')
 FEATURES = {'list': r'<(ul|ol)[\s>](?!.*syllabus-including)', 'table': r'<table', 'callout': r'class="callout',
             'example': r'(?i)example|e\.g\.|for instance', 'code': r'class="code-block', 'diagram': r'class="(mermaid|algo-trace)',
-            'hsc': r'(?i)HSC writing sample|exam tip|sample answer|band 6'}
+            'hsc': r'(?i)HSC writing sample|assessor tip|exam tip|sample answer|band 6'}
 
 def words(h): return len(re.sub(r'<[^>]+>', ' ', h).split())
 
