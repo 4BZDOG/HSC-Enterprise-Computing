@@ -4,7 +4,9 @@
    on screen, expanded, for a moment. Stored only in this browser.
    ============================================================ */
 (() => {
-  const KEY = 'ec-progress-v1';   // ec- prefix: the site shares an origin with sister sites
+  /* site-config:start: this site's storage key. The three sister sites share an origin, so each uses its own prefix. */
+  const KEY = 'ec-progress-v1';
+  /* site-config:end */
   const DWELL_MS = 1200;
 
   const load = () => {

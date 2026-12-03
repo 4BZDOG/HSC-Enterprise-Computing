@@ -50,7 +50,7 @@ function serve() {
   return new Promise(ok => server.listen(0, '127.0.0.1', () => ok(server)));
 }
 
-// This site's theme storage key (ec-theme or hsc-theme), read from js/main.js
+// This site's theme storage key (hsc-theme, ec-theme or ct-theme), read from js/main.js
 const themeKey = /THEME_KEY\s*=\s*'([^']+)'/.exec(readFileSync(join(ROOT, 'js', 'main.js'), 'utf8'))?.[1];
 if (!themeKey) { console.error('Could not find THEME_KEY in js/main.js'); process.exit(2); }
 

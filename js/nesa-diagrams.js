@@ -1,11 +1,11 @@
 /* ============================================================
    NESA modelling diagrams: structure charts and data flow diagrams
-   drawn with the symbols in the NESA Enterprise Computing Course
-   Specifications (DFD symbols pp. 4-5: circle process, open-ended data
-   store, near-square external entity, labelled curved data flows). Mermaid has no notation for data and flag couples,
-   repetition arcs or open-ended data stores, so these are drawn here
-   as SVG from data in js/nesa-diagram-data.js. Data flow diagrams
-   (DFDs) are the ones Enterprise Computing pages use most.
+   drawn with the symbols in the site's NESA Course Specifications.
+   Mermaid has no notation for data and flag couples, repetition arcs
+   or open-ended data stores, so these are drawn here as SVG from data
+   in js/nesa-diagram-data.js. Symbol proportions are set per site in
+   the site-config block (each course's specification draws them a
+   little differently).
 
    Markup: <div class="nesa-diagram" data-diagram="key"></div>
    ============================================================ */
@@ -113,10 +113,12 @@
   }
 
   /* ── Data flow diagrams ─────────────────────────────────── */
-  // Proportions as NESA draws them (Course Specifications p.4): an external entity is a closed,
-  // near-square rectangle (a little taller than wide); a data store is about 1.6 times wider than
-  // tall, open on the right; a process is a circle.
+  /* site-config:start: DFD symbol sizes, as this course's Course Specifications draw them */
+  // Enterprise Computing Course Specifications p.4: an external entity is a closed, near-square
+  // rectangle (a little taller than wide); a data store is about 1.6 times wider than tall, open
+  // on the right; a process is a circle.
   const SIZE = { process: 46, entityW: 92, entityH: 96, storeW: 122, storeH: 76 };
+  /* site-config:end */
 
   // Point on a node's outline in the direction of (tx, ty).
   function edgePoint(n, tx, ty) {

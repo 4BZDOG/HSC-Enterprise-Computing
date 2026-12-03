@@ -11,10 +11,10 @@
             This file loads each scene a page uses on demand.
    Guide:   .claude/skills/add-animation.md
 
-   Ported from the sister HSC SE site. The engine, player
-   and SE kit are unchanged; everything added for Enterprise Computing
-   sits under "EC extensions" (search for it), plus two small options
-   on s.link() (`straight`, `both`) and the EC shapes in s.node().
+   Shared by the three sister sites: everything outside the
+   site-config block is identical on all three (scripts/shared-files.json).
+   Shapes added for Enterprise Computing notation sit under "EC extensions";
+   s.link() also takes `straight` and `both`.
 
    Conventions for scene authors
    · Build everything in setup(s). Keep references on s (s.bank = …),
@@ -32,6 +32,10 @@
   const NS = 'http://www.w3.org/2000/svg';
   const DEFS = {};
   const KIT = {};
+  /* site-config:start: smallest text sizes in the diagrams. text: default label size;
+     monoStep: how much smaller class-box members are; numR, num: step-number dot radius and text. */
+  const TEXT = { text: 12.5, monoStep: 1, numR: 9, num: 10.5 };
+  /* site-config:end */
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   const self = document.currentScript;
   const SRC = self ? self.src.split('?')[0] : '';
@@ -102,7 +106,7 @@
       <filter id="pa-lift" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow class="pa-shadow pa-shadow-lift" dx="0" dy="6" stdDeviation="4"/></filter>
       <pattern id="pa-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pa-hatch-bg" width="7" height="7"/><rect class="pa-hatch-ink" width="2" height="7"/></pattern>
       <pattern id="pa-outage" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="pa-outage-bg" width="8" height="8"/><rect class="pa-outage-ink" width="3" height="8"/></pattern>
-      <marker id="pa-inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="pa-inherit-head" d="M1 1 L13 7 L1 13 Z"/></marker>
+      <marker id="pa-rel" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="pa-rel-head" d="M1 1 L11 6 L1 11"/></marker><marker id="pa-inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="pa-inherit-head" d="M1 1 L13 7 L1 13 Z"/></marker>
       <marker id="pa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pa-arrowhead" d="M0 0 L10 5 L0 10 z"/></marker>
     </defs>`;
     document.body.appendChild(s);
@@ -670,7 +674,7 @@
 
     // Speech bubble pointing at (0, 0); the body sits above (or below with o.below).
     bubble(parent, o = {}) {
-      const size = o.size || 12.5;
+      const size = o.size || TEXT.text;
       const lines = String(o.text).split('\n');
       const w = o.w || this.measure(o.text, size, o.mono) + 26;
       const hh = lines.length * size * 1.3 + 16;
@@ -847,7 +851,7 @@
 
     // A small paper label sitting on a line.
     chip(parent, text, x, y, o = {}) {
-      const size = o.size || 12.5, lines = String(text).split('\n');
+      const size = o.size || TEXT.text, lines = String(text).split('\n');
       const w = this.measure(text, size) + 14, hh = lines.length * size * 1.25 + 8;
       const g = this.g(parent, 'pa-chip', { x, y });
       this.el('rect', { x: -w / 2, y: -hh / 2, width: w, height: hh, rx: Math.min(8, hh / 2), class: 'pa-chip-bg' }, g);
@@ -963,7 +967,7 @@
       this.el('rect', { x: -w / 2, y: -hh / 2, width: w, height: hName, rx: 3, class: 'f-' + (o.tone || 'teal-t') + ' pa-outline' }, art);
       this.el('path', { d: `M${-w / 2} ${-hh / 2 + hName + hA} H${w / 2}`, class: 'pa-outline-line' }, art);
       this.text(g, o.name, { y: -hh / 2 + hName / 2, valign: 'middle', cls: 'pa-node-t pa-strong', size: 14.5 });
-      const list = (items, y0) => items.forEach((t, i) => this.text(g, t, { x: -w / 2 + 10, y: y0 + 6 + lh * (i + .5), anchor: 'start', valign: 'middle', cls: 'pa-mono', size: size - 1 }));
+      const list = (items, y0) => items.forEach((t, i) => this.text(g, t, { x: -w / 2 + 10, y: y0 + 6 + lh * (i + .5), anchor: 'start', valign: 'middle', cls: 'pa-mono', size: size - TEXT.monoStep }));
       list(attrs, -hh / 2 + hName);
       list(methods, -hh / 2 + hName + hA);
       g.box = { x: o.x, y: o.y, w, h: hh, shape: 'process' };
@@ -972,8 +976,8 @@
 
     numberDot(parent, x, y, n) {
       const g = this.g(parent, 'pa-num', { x, y });
-      this.el('circle', { r: 9, class: 'f-terra' }, g);
-      this.text(g, String(n), { y: 0, valign: 'middle', cls: 'pa-num-t', size: 10.5 });
+      this.el('circle', { r: TEXT.numR, class: 'f-terra' }, g);
+      this.text(g, String(n), { y: 0, valign: 'middle', cls: 'pa-num-t', size: TEXT.num });
       return g;
     }
   });
