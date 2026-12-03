@@ -1,0 +1,144 @@
+{
+  "about": "Files shared by the three sister sites. Each is identical on every site that uses it, apart from the inside of its \"site-config\" block(s); sha256 is taken with those blocks emptied. Edit a file in one repo, then run `python3 scripts/shared_files.py sync` there to copy it to the others and update this list in all three. scripts/check-site.py fails if a file here no longer matches its hash.",
+  "repos": {
+    "se": "HSC_SoftwareEngineering",
+    "ec": "HSC-Enterprise-Computing",
+    "ct": "Computing-Technology-7-10"
+  },
+  "files": {
+    "js/main.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "170e4fa2521790574ee9e5dbccfd0bb225a8b78a79151d3ea202116adf7de84e"
+    },
+    "js/progress.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "7946fe6684713744b6b54359008136a40720a51116211be9e3c88facf7b5d597"
+    },
+    "js/quiz.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "8d72d7d3ce6330e196d95e5901d0a6ab9e09e197ad04fe5e7b271c5eb2853beb"
+    },
+    "js/topic-header.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "3978f5e5eb3618862e9203c55dd64cc6d2060e47f8bc38c6f673d298f2905e7e"
+    },
+    "js/nesa-diagrams.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "15f97f092f12c8b71235b0354c8dfbd7a783f7c84e69f475fbc694be40dd0e60"
+    },
+    "js/anim.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "68eaf31d3b8a8fe08a669632e1a4e822db5b379249989bb5480cf4e6f03efb38"
+    },
+    "css/anim.css": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "64e5b32d32f299e34598603dc486bb21b7ce2a419634751506b2157076408c4c"
+    },
+    "js/labs.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "b08cd57b309fdd1fcc7b636c2cfcae4117190953ef1507774838df78b2efb152"
+    },
+    "css/labs.css": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "b84de0b718762f18fe3998fbf49ddc409458d94a788dade753ff59a2058f1845"
+    },
+    "js/minisql.js": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "06941b36c11e69efee3eb40d85620c95d1aab59f31df4448ec6538b6b2688ae2"
+    },
+    "css/minisql.css": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "04c571f20d7ee7dcb01f792e04b463000ee236bb6aa836f2207ab3495c7393f2"
+    },
+    "js/glossary.js": {
+      "sites": [
+        "ec",
+        "ct"
+      ],
+      "sha256": "b04642950be3ca0039cef58559f10b957f0dffddcf6d1b6217a97aaba45afb05"
+    },
+    "js/hero.js": {
+      "sites": [
+        "ec",
+        "ct"
+      ],
+      "sha256": "f61b9e3534dcb1b14c631d9ee8be240849b67d55d0cceb0f69256ed71b3b7b83"
+    },
+    "scripts/shared_files.py": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "9d395cbb45ce7a9b43d98b12f5a3fc76694f0c79e1605c4953e954e830a00ec4"
+    },
+    "scripts/check-layout.mjs": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "07a629a97422c5bfe75fde26a1257ddfc6b826c45eda4f9a6b1ca2846f094b20"
+    },
+    "scripts/render-diagrams.mjs": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "5cf1e55993f587e217946a8e9a3f0c671aa9410d3be24ae0ba49beb479e56e34"
+    },
+    "scripts/copy_audit.py": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "054e4e64d481d65bdfd779bda98a50b200c63aadf4b925fc726c773503a9c168"
+    }
+  }
+}

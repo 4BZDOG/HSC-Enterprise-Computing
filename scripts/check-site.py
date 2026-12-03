@@ -441,6 +441,13 @@ for path in PAGES:
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', i):
             fail(f'{name}: data-lab="{i}" should be a short kebab-case id')
 
+# Shared files (scripts/shared-files.json) are identical on the three sister sites apart from their
+# site-config blocks. Edit one copy, then run `python3 scripts/shared_files.py sync` to copy it to the others.
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import shared_files  # noqa: E402
+for problem in shared_files.check(ROOT):
+    fail(problem)
+
 # Fonts are served from css/fonts/: no page or stylesheet may call a font host, and every font file named exists
 for path in PAGES + glob.glob(os.path.join(ROOT, 'css', '*.css')):
     if re.search(r'fonts\.(?:googleapis|gstatic)\.com', open(path, encoding='utf-8').read()):

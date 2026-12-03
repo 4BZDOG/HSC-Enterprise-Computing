@@ -1,16 +1,12 @@
 /* ============================================================
    Animated diagrams (js/anim.js): the player and the diagram kit.
-   Every colour comes from the --pc-* tokens (defined for this site in
-   css/theme.css, section 11b), so scenes re-theme for dark mode
-   without any per-scene rules.
-
-   Ported from the sister HSC SE site. Differences from
-   that copy, so it can be re-synced:
-     * a few extra optional tokens (--pc-paper, --pc-stage, --pc-on,
-       --pc-fixed-*, --pc-sky, --pc-shadow-*) are read with the SE
-       colours as fallbacks, so the file still works without them;
-     * labels are upright (Space Grotesk / IBM Plex have no italics);
-     * Enterprise Computing symbols: search "EC symbols" (end of file).
+   Every colour comes from the --pc-* tokens in the site's theme
+   stylesheet, with the paper-cut colours as fallbacks, so scenes
+   re-theme for dark mode without any per-scene rules.
+   Shared by the three sister sites: everything outside the
+   site-config block (end of file) is identical on all three
+   (scripts/shared-files.json). The block holds each skin's label
+   styles and smallest text sizes.
    ============================================================ */
 
 .anim, .anim-svg {
@@ -441,6 +437,7 @@
 .nesa-diagram .nd-note, .nesa-diagram .nd-flow-label { font: 500 13px var(--font-body); fill: var(--pc-ink-soft, #4a443b); }
 .nesa-diagram .nd-flow { stroke-width: 1.6; }
 .nesa-diagram .nd-data { fill: var(--nd-paper); }
+#pa-defs .pa-rel-head { fill: none; stroke: var(--pc-ink, #1c1a17); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #pa-defs .pa-inherit-head { fill: var(--pc-paper, #fbf7ee); stroke: var(--pc-ink, #1c1a17); stroke-width: 1.5; stroke-linejoin: round; }
 .pa-mult { font: 600 12.5px var(--font-mono); fill: var(--pa-ink); }
 
@@ -485,9 +482,6 @@
 .f-terra-r   { fill: color-mix(in srgb, var(--pa-terra) 30%, var(--pa-paper)); }
 .f-mustard-r { fill: color-mix(in srgb, var(--pa-mustard) 45%, var(--pa-paper)); }
 .pa-glyph        { fill: none; stroke: var(--pa-ink); stroke-width: 1.4; stroke-linecap: round; }
-/* Small labels in still diagrams stay legible */
-.anim-still .pa-t-sm { font-size: 12.5px; }
-.anim-still .pa-t-xs { font-size: 12px; }
 
 /* A wide still diagram scrolls inside its canvas; the hint says so */
 .figure-scrollhint {
@@ -498,3 +492,9 @@
 }
 .figure-scrollhint::after { content: " \2192"; }
 .figure-canvas.is-scrollable { scrollbar-width: auto; }
+
+/* site-config:start: this skin's diagram labels and smallest text sizes */
+/* Small labels in still diagrams stay legible */
+.anim-still .pa-t-sm { font-size: 12.5px; }
+.anim-still .pa-t-xs { font-size: 12px; }
+/* site-config:end */
