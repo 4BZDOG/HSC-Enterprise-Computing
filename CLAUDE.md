@@ -79,3 +79,5 @@ Syllabus text and the Course Specifications are © NESA, used under NESA's licen
 
 ## Deployment
 `.github/workflows/deploy.yml` copies only public files (`index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `og-image.png`, `topics/`, `css/`, `js/`) into `_site/` and uploads that. `reference/`, `resources/`, `scripts/` and `.github/` are never published. `sitemap.xml` is edited by hand when a page is added.
+
+Settings → Pages → **Source** must stay **GitHub Actions**. "Deploy from a branch" runs GitHub's own branch build after the workflow and republishes the whole repository over it. If a deploy fails, start a fresh run (Actions → Deploy to GitHub Pages → Run workflow, or `gh api -X POST repos/4BZDOG/HSC-Enterprise-Computing/actions/workflows/deploy.yml/dispatches -f ref=main`): "Re-run failed jobs" can fail again because the first attempt's `github-pages` artifact is still attached ("Multiple artifacts named github-pages"). The workflows pin each action's major version (`checkout@v7`, `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`, all on Node 24); keep the three repos on the same versions.
