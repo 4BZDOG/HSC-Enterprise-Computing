@@ -62,6 +62,14 @@
       ],
       "sha256": "64e5b32d32f299e34598603dc486bb21b7ce2a419634751506b2157076408c4c"
     },
+    "css/styles.css": {
+      "sites": [
+        "se",
+        "ec",
+        "ct"
+      ],
+      "sha256": "8e2511b163c68d5648c9f3c156535aa50cdb98406bd2fb5c234676d59bd7e666"
+    },
     "js/labs.js": {
       "sites": [
         "se",
